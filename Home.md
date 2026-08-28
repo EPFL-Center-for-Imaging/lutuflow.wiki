@@ -1,32 +1,35 @@
-# OMERO - Moustumorpy | Wiki
+# LuTuFlow - Napari | User guide
 
-This page will take you through the different functionalities offered by the OMERO-Mousetumorpy user interface in Napari.
+This page will take you through the different functionalities offered by the LuTuFlow Napari plugin.
 
-> ❕ This project focuses on the *OMERO*-related functionalities of Mousetumorpy. To learn more about the tumor identification and image analysis pipeline itself, refer to the documentation for the [mousetumorpy](https://github.com/EPFL-Center-for-Imaging/mousetumorpy) and [napari-mousetumorpy](https://github.com/EPFL-Center-for-Imaging/napari-mousetumorpy) packages.
+![screenshot](./assets/screenshot.png)
 
 ## Outline
 
 - [Prerequisites](#prerequisites)
 - [Launching the Napari plugin](#launching-the-application-napari-plugin)
-- [Connecting to OMERO](#connecting-to-omero)
-- [OMERO project panel](#omero-project-panel)
-- [Tumor detection](#tumor-detection)
-- [Scan data](#scan-data)
-- [New scan](#new-scan)
-- [Other operations](#other-operations)
-- [Gallery](#gallery)
+- [OMERO interface](#omero-interface)
+    - [Connecting to OMERO](#connecting-to-omero)
+    - [OMERO project panel](#omero-project-panel)
+    - [Tumor detection](#tumor-detection)
+    - [Scan data](#scan-data)
+    - [New scan](#new-scan)
+    - [Other operations](#other-operations)
+- [LuTuFlow](#lutuflow)
+- [Other widgets](#other-widgets)
+- [Sample images](#sample-images)
 
 ## Prerequisites
 
-To be able to use *omero-mousetumorpy*, you need to have:
+To be able to use LuTuFlow, you need to have:
 
-- A working installation of `depalma-napari-omero`; for more details, refer to the [installation](https://github.com/EPFL-Center-for-Imaging/depalma-napari-omero#installation) instrutions.
-- Access to an OMERO server with permissions to create and edit projects and upload data.
+- A working installation of `lutuflow`; for more details, refer to the [installation](https://github.com/EPFL-Center-for-Imaging/lutuflow#installation) instrutions.
 - Mice CT scans suitable for tumor nodule analysis.
+- For the OMERO interface specifically, access to an OMERO server with permissions to create and edit projects and upload data.
 
 ## Launching the Napari plugin
 
-If you have installed the software as a **standalone app**, simply run the executable file. A Napari viewer window should show up with the OMERO-Mousetumorpy plugin already loaded in it:
+If you have installed the software as a **standalone app**, simply run the executable file. A Napari viewer window should show up with the LuTuFlow "OMERO interface" panel already loaded in it:
 
 ![Launch overview](./assets/screenshot-overview.png)
 
@@ -34,17 +37,19 @@ If you have installed the software as a **standalone app**, simply run the execu
 
 <summary>Python package</summary>
 
-If you have installed the software as a **Python package**, you can run the app from a terminal window with the command:
+If you have installed the software as a **Python package**, you can start Napari from the command-line:
 
 ```sh
-napari -w depalma-napari-omero
+napari
 ```
 
-You can also launch Napari and start the plugin from the menu via `Plugins > OMERO interface`.
+Then, access the plugin's functionalities from the menu via `Plugins > LuTuFlow`.
 
 </details>
 
-## Connecting to OMERO
+## OMERO interface
+
+### Connecting to OMERO
 
 ![Login panel](./assets/screenshot-login.png)
 
@@ -56,9 +61,9 @@ You can connect to an OMERO server via the **Login** panel. If needed, specify t
 
 You can change the default OMERO server parameters (host, port, group, and user) by writing them into a configuration file `config.yaml`, which should be saved in the default configuration directory of your computer:
 
-- Windows: `C:\Users\<user>\AppData\Local\depalma_napari_omero\config.yaml`
-- MacOS: `~/Library/Application Support/depalma_napari_omero/config.yaml`
-- Linux:  `$HOME/.config/depalma_napari_omero/config.yaml`
+- Windows: `C:\Users\<user>\AppData\Local\lutuflow\config.yaml`
+- MacOS: `~/Library/Application Support/lutuflow/config.yaml`
+- Linux:  `$HOME/.config/lutuflow/config.yaml`
 
 Example `config.yaml`:
 
@@ -71,7 +76,7 @@ default_user: "micky"
 
 </details>
 
-## OMERO project panel
+### OMERO project panel
 
 First, **select an OMERO project** to work on. If you have logged in to OMERO, the projects you have access to should appear in the dropdown list.
 
@@ -96,7 +101,7 @@ Clicking the button will initiate a series of operations designed to identify, c
 
 Once the workflow is completed, the CT scan images should all have an associated ROI file and tumor mask saved on OMERO. The detection workflow will only compute missing data; it will *not* re-run and overwrite previously saved ROIs or tumor masks.
 
-In this workflow, both the ROI and tumor detection computations are performed locally using the `mousetumorpy` functions. The images are first downloaded from OMERO, then processed locally, and the results are sent back to OMERO.
+In this workflow, both the ROI and tumor detection computations are performed locally using functions from `lutuflow`. The images are first downloaded from OMERO, then processed locally, and the results are sent back to OMERO.
 
 ### Scan data
 
@@ -121,7 +126,7 @@ The data categories are:
 
 <summary>OMERO tags</summary>
 
-The data identification in *OMERO-Mousetumorpy* is based on **OMERO tags**. Valid files on OMERO should be tagged according to the case, scan time, data category, and project they belongs to.
+The data identification is based on **OMERO tags**. Valid files on OMERO should be tagged according to the case, scan time, data category, and project they belongs to.
 
 ![OMERO tags](./assets/screenshot-tags.png)
 
@@ -145,7 +150,7 @@ When a case contains multiple scans at different times, the corresponding image 
 
 The data is downloaded as 4D arrays (TZYX) and displayed in the Napari viewer. This allows you to view and compare multiple scans and visualize tumor progression by moving the axis slider corresponding to the scan time.
 
-Importantly, the tumors are *not* tracked at this stage: the tumor series is simply the concatenation of the tumor predictions at each scan time. To perform tumor tracking automatically, the tumor series can subsequently be used as input to the tracking function in `mousetumorpy`.
+Importantly, the tumors are *not* tracked at this stage: the tumor series is simply the concatenation of the tumor predictions at each scan time. To perform tumor tracking automatically, the tumor series can subsequently be used as input to the tracking function in `lutuflow`.
 
 ### New scan
 
@@ -205,6 +210,27 @@ More specifically, you can:
 
 These functions are not part of the main workflow and should only be used in specific cases where the flexibility that they offer is necessary.
 
-## Gallery
+## LuTuFlow
 
-![screenshot](./assets/screenshot.png)
+- `LuTuFlow`: Run individual workflow steps:
+  - `1. Crop original scans`: Automatically crop 3D CT scans around the lungs ROI.
+  - `2. Segment tumors`: Segments tumor nodules in a CT scan image of the lungs ROI.
+  - `3. Combine CT scans`: Create a 4D time series (TZYX) from CT images.
+  - `3. Combine tumor masks`: Create a 4D time series (TZYX) from tumor masks.
+  - `4. Track tumors`: Tracks tumors in a 4D tumor masks series.
+  - `5. Save tracking table`: Save tracking results as a CSV file.
+
+## Other widgets
+
+- `Color picker`: Display a segmentation mask in a chosen color.
+- `Manual cropping`: Crop CT scans by setting limits in the X, Y and Z directions.
+- `Convert to tracks`: Displays tracks from a segmentation mask layer.
+- `Data table`: Display tumor labels and volumes in a table.
+- `Remove objects`: Remove individual tumors by clicking on them in the viewer.
+
+## Sample images
+
+We provide two sample images under `File > Open Sample > LuTuFlow` to test the package's functionality:
+
+- **Mouse lung CT scan**: An example CT scan, in its original size (shape: (512, 512, 512)). This image can be used to test the steps `1. Crop original scans` followed by `2. Segment tumors`.
+- **Lung ROI series (TZYX)**: An example of 5 concatenated scans, after ROI extraction (shape: (5, 262, 349, 330)). This image can be used to test the steps `2. Segment tumors` followed by `4. Track tumors` and `5. Save tracking table`.
