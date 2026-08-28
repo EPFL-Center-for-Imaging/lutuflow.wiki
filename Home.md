@@ -1,13 +1,17 @@
-# LuTuFlow - Napari | User guide
+# LuTuFlow | User guide
 
-This page will take you through the different functionalities offered by the LuTuFlow Napari plugin.
+This Wiki will take you through the different functionalities offered by LuTuFlow.
 
 ![screenshot](./assets/screenshot.png)
 
+This page describes how to use LuTuFlow in **Napari**. For usage as a command-line interface, see [CLI](https://github.com/EPFL-Center-for-Imaging/lutuflow/wiki/CLI).
+
 ## Outline
 
-- [Prerequisites](#prerequisites)
 - [Launching the Napari plugin](#launching-the-application-napari-plugin)
+- [Sample images](#sample-images)
+- [LuTuFlow algorithms](#lutuflow-algorithms)
+- [Utility widgets](#utility-widgets)
 - [OMERO interface](#omero-interface)
     - [Connecting to OMERO](#connecting-to-omero)
     - [OMERO project panel](#omero-project-panel)
@@ -15,39 +19,56 @@ This page will take you through the different functionalities offered by the LuT
     - [Scan data](#scan-data)
     - [New scan](#new-scan)
     - [Other operations](#other-operations)
-- [LuTuFlow](#lutuflow)
-- [Other widgets](#other-widgets)
-- [Sample images](#sample-images)
-
-## Prerequisites
-
-To be able to use LuTuFlow, you need to have:
-
-- A working installation of `lutuflow`; for more details, refer to the [installation](https://github.com/EPFL-Center-for-Imaging/lutuflow#installation) instrutions.
-- Mice CT scans suitable for tumor nodule analysis.
-- For the OMERO interface specifically, access to an OMERO server with permissions to create and edit projects and upload data.
 
 ## Launching the Napari plugin
 
-If you have installed the software as a **standalone app**, simply run the executable file. A Napari viewer window should show up with the LuTuFlow "OMERO interface" panel already loaded in it:
+Make sure to have a working installation of LuTuFlow. Otherwise, refer to the [installation](https://github.com/EPFL-Center-for-Imaging/lutuflow#installation) instrutions.
 
-![Launch overview](./assets/screenshot-overview.png)
-
-<details>
-
-<summary>Python package</summary>
-
-If you have installed the software as a **Python package**, you can start Napari from the command-line:
+If you have installed the software as a **standalone app**, simply run the executable file. If you have installed the software as a **Python package**, you can start Napari from the command-line:
 
 ```sh
 napari
 ```
 
-Then, access the plugin's functionalities from the menu via `Plugins > LuTuFlow`.
+Then, access the plugin's functionalities from the menu via the menu `Plugins > LuTuFlow`.
 
-</details>
+<!-- A Napari viewer window should show up with the "OMERO interface" panel already loaded in it: -->
+
+<!-- ![Launch overview](./assets/screenshot-overview.png) -->
+
+## Sample images
+
+We provide two samples under `File > Open Sample > LuTuFlow` to test the package's functionality:
+
+- **Mouse lung CT scan**: An example CT scan, in its original size (shape: (512, 512, 512)). 
+- **Lung ROI series (TZYX)**: An example of 5 concatenated scans, after ROI extraction (shape: (5, 262, 349, 330)).
+
+## LuTuFlow algorithms
+
+To run individual algorithms from LuTuFlow, open `Plugins > LuTuFlow > Algorithms`. Then, select the workflow step to run from the `Algorithm` menu:
+
+- `1. Crop original scans`: Automatically crop 3D CT scans around the lungs ROI.
+- `2. Segment tumors`: Segments tumor nodules in a CT scan image of the lungs ROI.
+- `3. Combine CT scans`: Create a 4D time series (TZYX) from CT images.
+- `3. Combine tumor masks`: Create a 4D time series (TZYX) from tumor masks.
+- `4. Track tumors`: Tracks tumors in a 4D tumor masks series.
+- `5. Save tracking table`: Save tracking results as a CSV file.
+
+## Utility widgets
+
+A few other utility widgets are available from the menu `Plugins > LuTuFlow`:
+
+- `Color picker`: Display a segmentation mask in a chosen color.
+- `Manual cropping`: Crop CT scans by setting limits in the X, Y and Z directions.
+- `Convert to tracks`: Displays tracks from a segmentation mask layer.
+- `Data table`: Display tumor labels and volumes in a table.
+- `Remove objects`: Remove individual tumors by clicking on them in the viewer.
 
 ## OMERO interface
+
+> Plugins > LuTuFlow > Omero interface
+
+To use the OMERO-related functionalities, you need to have access to an OMERO server with permissions to create and edit projects and upload data.
 
 ### Connecting to OMERO
 
@@ -209,28 +230,3 @@ More specifically, you can:
 - Upload an image or mask from a Napari layer to an OMERO dataset, where it is imported as an OME-TIFF file.
 
 These functions are not part of the main workflow and should only be used in specific cases where the flexibility that they offer is necessary.
-
-## LuTuFlow
-
-- `LuTuFlow`: Run individual workflow steps:
-  - `1. Crop original scans`: Automatically crop 3D CT scans around the lungs ROI.
-  - `2. Segment tumors`: Segments tumor nodules in a CT scan image of the lungs ROI.
-  - `3. Combine CT scans`: Create a 4D time series (TZYX) from CT images.
-  - `3. Combine tumor masks`: Create a 4D time series (TZYX) from tumor masks.
-  - `4. Track tumors`: Tracks tumors in a 4D tumor masks series.
-  - `5. Save tracking table`: Save tracking results as a CSV file.
-
-## Other widgets
-
-- `Color picker`: Display a segmentation mask in a chosen color.
-- `Manual cropping`: Crop CT scans by setting limits in the X, Y and Z directions.
-- `Convert to tracks`: Displays tracks from a segmentation mask layer.
-- `Data table`: Display tumor labels and volumes in a table.
-- `Remove objects`: Remove individual tumors by clicking on them in the viewer.
-
-## Sample images
-
-We provide two sample images under `File > Open Sample > LuTuFlow` to test the package's functionality:
-
-- **Mouse lung CT scan**: An example CT scan, in its original size (shape: (512, 512, 512)). This image can be used to test the steps `1. Crop original scans` followed by `2. Segment tumors`.
-- **Lung ROI series (TZYX)**: An example of 5 concatenated scans, after ROI extraction (shape: (5, 262, 349, 330)). This image can be used to test the steps `2. Segment tumors` followed by `4. Track tumors` and `5. Save tracking table`.

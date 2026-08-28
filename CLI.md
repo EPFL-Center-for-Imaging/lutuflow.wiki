@@ -1,6 +1,8 @@
 # Command-line interface
 
-Some of the functions from `LuTuFlow` can be run directly from the terminal, without relying on Napari. The CLI is only available when the software is installed as a Python package.
+Some of the functions from `LuTuFlow` can be run from the terminal via the command-line interface.
+
+> ⚠️ The CLI is only available when the software is installed as a Python package.
 
 ## OMERO
 
@@ -65,7 +67,7 @@ For more details, see `lutuflow combine --help`.
 Track tumor nodules across a 4D mask (TZYX) time series using [laptrack](https://github.com/yfukai/laptrack).
 
 ```sh
-lutuflow track <tumors_file> <image_file> <lungs_file> <out_dir>
+lutuflow track <labels_file> <image_file>
 ```
 
 For more details, see `lutuflow track --help`.
